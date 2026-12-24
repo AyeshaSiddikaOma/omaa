@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Iceland&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 30rem;
+  --breakpoint-2xl: 100rem;
+  --breakpoint-3xl: 120rem;
+  --font-poppins: "Poppins", sans-serif;
+  --font-Volkhov: "Volkhov", serif;
+  --font-digital: "Iceland", monospace;
+  --color-grey: #484848;
+  --color-greyTwo: #8A8A8A;
+  --color-greyThree: #DADADA;
+}
+html{
+  scroll-behavior: smooth;
+}
+.testimonial-slider .slick-slide img {
+  opacity: 0.72;
+  transform: scale(0.76);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.testimonial-slider .slick-center {
+  z-index: 2;
+}
+
+.testimonial-slider .slick-center img {
+  opacity: 1;
+  transform: scale(1);
+}
