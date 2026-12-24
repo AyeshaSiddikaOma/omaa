@@ -8,7 +8,7 @@ import "slick-carousel/slick/slick-theme.css";
 import oma from "../assets/oma.png";
 import image2 from "../assets/image2.png";
 import image3 from "../assets/image3.png";
-import image4 from "../assets/image4.png";
+import image4 from "../assets/Image4.png";
 
 const Slider =
   ReactSlick.default?.default || ReactSlick.default || ReactSlick;

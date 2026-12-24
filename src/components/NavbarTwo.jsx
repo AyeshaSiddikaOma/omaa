@@ -1,6 +1,6 @@
 import React from 'react'
 import Container from './Container'
-import fasco from '../assets/fasco.png'
+import fasco from '../assets/FASCO.png'
 import {Link }from 'react-router'
 import { FaSearch } from "react-icons/fa";
 import { FaRegUser } from "react-icons/fa";

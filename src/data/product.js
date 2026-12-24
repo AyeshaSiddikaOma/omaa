@@ -1,6 +1,6 @@
 
 import women from "../assets/products_Images/women.png";
-import womenTwo from "../assets/products_Images/womentwo.png";
+import womenTwo from "../assets/products_Images/womenTwo.png";
 import womenThree from "../assets/products_Images/womenThree.png";
 import womenFour from "../assets/products_Images/womenFour.png";
 import womenFive from "../assets/products_Images/womenFive.png";
