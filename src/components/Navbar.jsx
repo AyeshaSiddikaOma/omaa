@@ -1,5 +1,5 @@
 import React from "react";
-import fasco from "../assets/fasco.png";
+import fasco from "../assets/FASCO.png";
 import Container from "./Container";
 import Button from "./Button";
 import { Link } from "react-router";
