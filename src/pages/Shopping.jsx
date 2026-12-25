@@ -1,96 +1,159 @@
-import React from "react";
-import { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import ShoppingTop from "../components/ShoppingTop";
-import { RxCaretDown } from "react-icons/rx";
 import Container from "./../components/Container";
-import ItemTwo from "./../components/ItemTwo";
-import Headline from "../components/Headline";
-import Sidebar from "../components/Sidebar";
 import NavbarTwo from "../components/NavbarTwo";
-import Blinder from "./../components/Blinder";
-import { FaInstagram } from "react-icons/fa";
-import Insta from "./../components/Insta";
-import Subscribe from "./../components/Subscribe";
-import products from "../data/products";
+import Paginate from "../components/Paginate";
+import { useDispatch, useSelector } from 'react-redux';
+import { setProducts } from "../slices/productSlice";
 const Shopping = () => {
-  const [columns, setColumns] = useState(3);
-  const [price, setPrice] = useState("all");
-const oma = products.filter((item) => {
-  const productPrice = Number(item.price);
+  const [show,setShow] = useState(9)
+  const [categories,setCategories] = useState([])
+  const [selectedCategory,setSelectedCategory] = useState("All")
 
-  if (price === "all") return true;
+const dispatch = useDispatch();
+const allProducts = useSelector((state) => state.allProducts.products);
 
-  if (price === "0-50") {
-    return productPrice >= 0 && productPrice <= 50;
-  }
+useEffect(() => {
+  fetch('https://dummyjson.com/products?limit=100')
+    .then(res => res.json())
+    .then(data => {
+      dispatch(setProducts(data.products));
+    });
+}, [dispatch]);
 
-  if (price === "50-150") {
-    return productPrice > 50 && productPrice <= 150;
-  }
 
-  if (price === "150-200") {
-    return productPrice > 150 && productPrice <= 200;
-  }
 
-  if (price === "200-250") {
-    return productPrice > 200 && productPrice <= 250;
-  }
-
-  return false;
-});
+useEffect(()=>{
+  const uniqueCategory = [...new Set(allProducts.map((item)=>item.category))]
+  setCategories(uniqueCategory)
+},[allProducts])
   return (
     <>
       <NavbarTwo />
-      <div className="mt-30">
-        <Container>
-          <ShoppingTop />
-          <div className="flex">
-            <Sidebar setPrice={setPrice}  price={price} />
-            <div className="w-244.5">
-              <div className="flex justify-between items-center">
-                <div className="flex justify-center items-center">
-                  <h2>Best Selling</h2>
-                  <RxCaretDown />
-                </div>
-                <select
-                  value={columns}
-                  onChange={(e) => setColumns(Number(e.target.value))}
-                  name="show"
-                  id="show"
-                >
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                </select>
-              </div>
-              <div
-                className={`grid gap-8 ${
-                  columns === 2
-                    ? "grid-cols-2"
-                    : columns === 3
-                      ? "grid-cols-3"
-                      : "grid-cols-4"
-                }`}
-              >
-                {oma.map((item) => {
-                  const firstColor = item.colors?.[0];
 
-                  return (
-                    <ItemTwo
-                      key={item.id}
-                      images={firstColor?.mainImage}
-                      title={item.title}
-                      price={item.price}
-                    />
-                  );
-                })}
-              </div>
+      <Container className="mt-30">
+        <ShoppingTop />
+        <div className="flex justify-between">
+          <div className="w-[20%]">
+             <div className="w-82.5">
+        <h2 className="text-[30px] font-Volkhov text-black">Filters</h2>
+
+        <div className="mt-10">
+          <h2 className="text-[18px] font-Volkhov text-black">Sizes</h2>
+          <div className="flex flex-wrap  gap-x-3 w-[150px]">
+            <h2 className="w-10.5 h-10.5 flex justify-center mt-2 items-center border-2 text-greyTwo border-greyTwo rounded-xl text-[16px] ">
+              S
+            </h2>
+            <h2 className="w-10.5 h-10.5 flex justify-center mt-2 items-center border-2 text-greyTwo border-greyTwo rounded-xl text-[16px] ">
+              M
+            </h2>
+            <h2 className="w-10.5 h-10.5 flex justify-center mt-2 items-center border-2 text-greyTwo border-greyTwo rounded-xl text-[16px] ">
+              L
+            </h2>
+            <h2 className="w-10.5 h-10.5 flex justify-center mt-2 items-center border-2 text-greyTwo border-greyTwo rounded-xl text-[16px] ">
+              xl
+            </h2>
+          </div>
+        </div>
+        {/* colors */}
+        <div className="mt-10">
+          <h2 className="text-[18px] font-Volkhov text-black">Colors</h2>
+          <div className="flex mt-2 flex-col">
+            <div className="flex gap-x-1">
+              <div className="w-7.5 h-7.5 rounded-full bg-[#FF6C6C] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#FF7629] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#FFF06C] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#9BFF6C] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#6CFF9E] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#6CFFDC] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#6CB9FF] "></div>
+            </div>
+            <div className="flex gap-x-1 mt-2">
+              <div className="w-7.5 h-7.5 rounded-full bg-[#6CF6FF] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#6CA7FF] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#6C7BFF] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#8A6CFF] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#B66CFF] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#FC6CFF] "></div>
+              <div className="w-7.5 h-7.5 rounded-full bg-[#FF6C6C] "></div>
             </div>
           </div>
-        </Container>
+        </div>
+        {/* Prices */}
+        <div className="mt-10">
+          <h2 className="text-[18px] font-Volkhov text-black">Prices</h2>
+          <div className="mt-4">
+  
+          </div>
+        </div>
+
+        {/* Brands */}
+        <div className="mt-10">
+          <h2 className="text-[18px] font-Volkhov text-black">Brands</h2>
+          <div className="flex gap-x-4 mt-5">
+            <h2 className="text-[16px] font-poppins font-regular text-greyTwo">
+              Minimog
+            </h2>
+            <h2 className="text-[16px] font-poppins font-regular text-greyTwo">
+              Retrolie
+            </h2>
+            <h2 className="text-[16px] font-poppins font-regular text-greyTwo">
+              Brook
+            </h2>
+          </div>
+          <div className="flex gap-x-4">
+            <h2 className="text-[16px] font-poppins font-regular text-greyTwo">
+              Learts
+            </h2>
+            <h2 className="text-[16px] font-poppins font-regular text-greyTwo">
+              Vagabond
+            </h2>
+            <h2 className="text-[16px] font-poppins font-regular text-greyTwo">
+              Abby
+            </h2>
+          </div>
+        </div>
+
+        {/* collections */}
+        <div className="mt-10">
+          <h2 className="text-[18px] font-Volkhov text-black">Tags</h2>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("All")}
+            className={`block list-none cursor-pointer font-normal capitalize font-poppins ${selectedCategory === "All" ? "text-black font-semibold" : "text-greyTwo hover:text-grey"}`}
+          >
+            All
+          </button>
+          {
+  categories.map((item, index) => {
+    return <button
+      type="button"
+      onClick={() => setSelectedCategory(item)}
+      className={`block cursor-pointer font-normal capitalize font-poppins ${selectedCategory === item ? "text-black font-semibold" : "text-greyTwo hover:text-grey"}`}
+      key={index}
+    >{item}</button>
+  })
+}
+        </div>
       </div>
-      <Blinder />
-      <Insta />
-      <Subscribe />
+          </div>
+          <div className="w-[80%]">
+            <div className="flex justify-between">
+              <h2>Recent</h2>
+
+              <select id="size" onChange={(e)=>{setShow(Number(e.target.value))}} name="size">
+                <option value="">Select an option</option>
+                <option value="9">9</option>
+                <option value="12">12</option>
+                <option value="30">20</option>
+              </select>
+            </div>
+        <Paginate itemsPerPage={show} selectedCategory={selectedCategory} />
+             
+        
+          </div>
+        </div>
+      </Container>
     </>
   );
 };

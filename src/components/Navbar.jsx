@@ -18,7 +18,7 @@ const Navbar = () => {
             <ul className="flex items-center gap-x-10 text-[16px] font-poppins font-normal text-grey">
               <Link to="/">
                 <li className="relative cursor-pointer transition-colors duration-300 hover:text-black after:absolute after:-bottom-2 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-grey after:transition-all after:duration-300 hover:after:w-full">
-                  Home home
+                  Home 
                 </li>
               </Link>
 
